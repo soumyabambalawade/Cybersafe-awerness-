@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CyberSafe student cyber security awareness and learning portal">
+<title>CyberSafe | Student Awareness Portal</title>
+<style>
+:root{--bg:#071326;--panel:#0e203b;--panel2:#122947;--line:#244263;--text:#edf5ff;--muted:#a9bdd5;--cyan:#42d6e8;--blue:#3987ff;--green:#39d6a0;--red:#ff7185;--gold:#ffd166;--shadow:0 18px 45px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12345b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.container{width:min(1120px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#071326ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#06152b;font-size:21px}.navlinks{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.navlinks button{background:transparent;border:0;color:var(--muted);padding:9px 12px;border-radius:9px}.navlinks button:hover,.navlinks button.active{background:#173452;color:white}.menuBtn{display:none}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(36px,5.5vw,62px);line-height:1.08;margin:14px 0 18px;letter-spacing:-1.8px}.gradient{background:linear-gradient(90deg,#58e0ed,#6c9dff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 17px;border-radius:11px;font-weight:700}.btn.primary{background:linear-gradient(110deg,#1c9dbb,#347bfa);border:0;color:white}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.hero-card{background:linear-gradient(145deg,#15375a,#0b1c34);border:1px solid #2b5277;border-radius:24px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #45d9e533;border-radius:50%;right:-65px;top:-70px;box-shadow:0 0 0 22px #45d9e510,0 0 0 44px #45d9e508}.shield{font-size:68px;text-align:center;margin:4px 0 12px}.status{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #ffffff17;color:var(--muted)}.status strong{color:var(--green)}
+section.page{display:none;padding:34px 0 72px;min-height:65vh}section.page.active{display:block}.section-head{margin-bottom:25px}.section-head h2{font-size:32px;margin:5px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#102642,#0b1c33);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 8px 24px #0002}.card h3{margin:8px 0}.card p{color:var(--muted);margin:6px 0}.icon{width:43px;height:43px;border-radius:13px;background:#153e60;color:var(--cyan);display:grid;place-items:center;font-size:22px}.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#153c55;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.5px}.learn-layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.topic-list{display:flex;flex-direction:column;gap:8px}.topic-list button{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:13px;border-radius:10px}.topic-list button.active{border-color:var(--cyan);color:white;background:#123451}.lesson{min-height:300px}.lesson ul{color:var(--muted);padding-left:20px}.callout{background:#123451;border-left:3px solid var(--cyan);padding:13px 15px;border-radius:8px;margin-top:18px;color:#d9efff}
+form{display:grid;gap:15px}.field{display:grid;gap:6px}.field label{font-weight:650}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:#08182d;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}.field small{color:var(--muted)}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;background:#0a1b31;border:1px solid var(--line);padding:11px;border-radius:9px}.option input{margin-top:5px;accent-color:var(--cyan)}.question{padding:17px;border:1px solid var(--line);border-radius:13px;margin:14px 0;background:#0c1e35}.question h3{font-size:16px;margin:0 0 12px}.result{padding:16px;border-radius:12px;background:#123c43;border:1px solid #267d70;margin-top:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.stat{background:#102642;border:1px solid var(--line);padding:18px;border-radius:14px}.stat strong{display:block;font-size:29px;color:var(--cyan)}.stat span{color:var(--muted);font-size:13px}.barrow{display:grid;grid-template-columns:170px 1fr 45px;gap:12px;align-items:center;margin:13px 0;color:var(--muted)}.bar{height:10px;border-radius:20px;background:#203a57;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:20px}.notice{border:1px solid #8b6c2c;background:#3b3018;color:#ffe3a0;padding:13px;border-radius:10px;margin:15px 0}.footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}.footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:500px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--cyan)}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:repeat(2,1fr)}.learn-layout{grid-template-columns:1fr}.topic-list{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0}.menuBtn{display:block}.navlinks{display:none;width:100%;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks button{text-align:left}.grid{grid-template-columns:1fr}.hero h1{font-size:39px}.barrow{grid-template-columns:110px 1fr 35px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container nav">
+  <div class="brand"><span class="logo">⌑</span> Cyber<span class="gradient">Safe</span></div>
+  <button class="btn menuBtn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav class="navlinks" id="navlinks">
+    <button class="active" data-page="home">Home</button><button data-page="learn">Learn</button><button data-page="quiz">Quiz</button><button data-page="survey">Survey</button><button data-page="tips">Safety Tips</button><button data-page="admin">Dashboard</button><button data-page="about">About</button>
+  </nav>
+</div></header>
+<main class="container">
+<section class="page active" id="home">
+  <div class="hero">
+    <div><div class="eyebrow">Student cyber awareness initiative</div><h1>Stay safe in the <span class="gradient">digital world.</span></h1><p>Learn how to recognise online threats, protect your accounts and make safer choices online. Small habits create a stronger digital community.</p><div class="actions"><button class="btn primary" data-go="learn">Start learning →</button><button class="btn" data-go="quiz">Take awareness quiz</button></div></div>
+    <div class="hero-card"><div class="shield">🛡️</div><h2 style="text-align:center;margin:0 0 18px">Think before you click.</h2><div class="status"><span>Protect your identity</span><strong>✓</strong></div><div class="status"><span>Verify unknown links</span><strong>✓</strong></div><div class="status"><span>Keep accounts private</span><strong>✓</strong></div><div class="status"><span>Never share OTPs</span><strong>✓</strong></div></div>
+  </div>
+  <div class="section-head"><div class="eyebrow">Explore the portal</div><h2>Build your cyber safety skills</h2><p>Choose a section to begin.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">📘</div><h3>Learn cyber safety</h3><p>Understand phishing, passwords, privacy and online scams.</p><button class="btn" data-go="learn">Explore lessons →</button></article>
+    <article class="card"><div class="icon">🧠</div><h3>Test your knowledge</h3><p>Answer a short quiz and see your awareness score.</p><button class="btn" data-go="quiz">Start quiz →</button></article>
+    <article class="card"><div class="icon">📋</div><h3>Student survey</h3><p>Share anonymous responses to help assess awareness.</p><button class="btn" data-go="survey">Open survey →</button></article>
+  </div>
+</section>
+
+<section class="page" id="learn">
+  <div class="section-head"><div class="eyebrow">Learning centre</div><h2>Learn to protect yourself</h2><p>Select a topic to read simple, practical guidance.</p></div>
+  <div class="learn-layout"><div class="topic-list" id="topicList"></div><article class="card lesson" id="lesson"></article></div>
+</section>
+
+<section class="page" id="quiz">
+  <div class="section-head"><div class="eyebrow">Knowledge check</div><h2>Cyber safety quiz</h2><p>Choose one answer for each question. Your score is shown when you submit.</p></div>
+  <div class="card"><form id="quizForm"><div id="quizQuestions"></div><button class="btn primary" type="submit">Submit answers</button></form><div id="quizResult" aria-live="polite"></div></div>
+</section>
+
+<section class="page" id="survey">
+  <div class="section-head"><div class="eyebrow">Community feedback</div><h2>Student awareness survey</h2><p>This short survey is anonymous. Please do not enter passwords, OTPs, phone numbers or other personal information.</p></div>
+  <div class="card"><form id="surveyForm">
+    <div class="field"><label for="level">1. Your study level</label><select id="level" required><option value="">Select</option><option>School</option><option>PUC</option><option>College</option><option>Other</option></select></div>
+    <div class="field"><label>2. Have you heard about cyber security?</label><select name="heard" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label>3. Can you identify a suspicious message or link?</label><select name="phishing" required><option value="">Select</option><option>Yes</option><option>Not sure</option><option>No</option></select></div>
+    <div class="field"><label>4. Do you use a different strong password for important accounts?</label><select name="password" required><option value="">Select</option><option>Always</option><option>Sometimes</option><option>No</option></select></div>
+    <div class="field"><label>5. Have you enabled two-factor authentication on any account?</label><select name="twofa" required><option value="">Select</option><option>Yes</option><option>No</option><option>Don't know what it is</option></select></div>
+    <div class="field"><label>6. Do you know that you should never share an OTP?</label><select name="otp" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label>7. Do you check privacy settings on social media?</label><select name="privacy" required><option value="">Select</option><option>Regularly</option><option>Sometimes</option><option>Never</option></select></div>
+    <div class="field"><label>8. Do you know where to report cybercrime in India?</label><select name="reporting" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label for="feedback">9. What cyber safety topic would you like to learn more about? (Optional)</label><textarea id="feedback" rows="3" maxlength="300" placeholder="Write a topic, not personal information."></textarea></div>
+    <button class="btn primary" type="submit">Submit anonymous survey</button><p class="small">Responses are saved only in this browser on this device. For a multi-device college survey, connect a shared form or backend before deployment.</p>
+  </form><div id="surveyThanks" class="result hidden" role="status">Thank you! Your response has been saved on this device.</div></div>
+</section>
+
+<section class="page" id="tips">
+  <div class="section-head"><div class="eyebrow">Everyday protection</div><h2>Simple safety habits</h2><p>Use these habits whenever you go online.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">🔐</div><h3>Use strong passwords</h3><p>Use long, unique passwords for different accounts. A password manager can help you keep track of them.</p></article>
+    <article class="card"><div class="icon">📲</div><h3>Protect OTPs</h3><p>Never tell an OTP, PIN or password to someone who contacts you. Genuine support staff should not ask you to disclose them.</p></article>
+    <article class="card"><div class="icon">🔎</div><h3>Check links carefully</h3><p>Check the sender and website address. Avoid unexpected links, attachments and urgent prize or account-warning messages.</p></article>
+    <article class="card"><div class="icon">🛡️</div><h3>Enable two-factor authentication</h3><p>Add an extra sign-in check where available, preferably using an authenticator app or passkey.</p></article>
+    <article class="card"><div class="icon">👤</div><h3>Review privacy settings</h3><p>Limit who can see your posts and personal details. Think before sharing photos, location or school details.</p></article>
+    <article class="card"><div class="icon">⬆️</div><h3>Keep devices updated</h3><p>Install updates from official settings or app stores. Use a screen lock and download apps from trusted sources.</p></article>
+  </div>
+  <div class="notice"><strong>Need to report cybercrime in India?</strong> Use the official <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener" style="color:#8fe9ff">National Cyber Crime Reporting Portal</a>. For immediate financial cyber-fraud assistance, call 1930 as soon as possible.</div>
+</section>
+
+<section class="page" id="admin">
+  <div class="section-head"><div class="eyebrow">Project insights</div><h2>Local survey dashboard</h2><p>View responses submitted through this browser. This is a demonstration dashboard, not a central server.</p></div>
+  <div class="notice">Privacy note: dashboard data is stored in this browser's local storage. It is not automatically visible on other devices.</div>
+  <div class="stats"><div class="stat"><strong id="totalResponses">0</strong><span>Survey responses</span></div><div class="stat"><strong id="heardYes">0%</strong><span>Heard of cyber security</span></div><div class="stat"><strong id="otpYes">0%</strong><span>Know not to share OTPs</span></div><div class="stat"><strong id="reportYes">0%</strong><span>Know reporting portal</span></div></div>
+  <div class="card"><h3>Survey response summary</h3><div id="surveyBars"></div><div id="noResponses" class="empty">No survey responses yet. Submit a test response from the Survey page to see the dashboard.</div></div>
+  <div class="card" style="margin-top:17px"><h3>Recent responses</h3><div class="tablewrap" id="responseTable"></div><div class="actions"><button class="btn" id="exportBtn">Export CSV</button><button class="btn" id="clearBtn" style="border-color:#854454;color:#ff9aaa">Clear local data</button></div><p class="small">Export only after obtaining consent and removing any details that could identify participants. This form does not collect names.</p></div>
+</section>
+
+<section class="page" id="about">
+  <div class="section-head"><div class="eyebrow">About the community project</div><h2>CyberSafe awareness initiative</h2><p>A student-led effort to encourage safer and more responsible use of digital services.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">🎯</div><h3>Objectives</h3><p>Understand student awareness, explain common online risks, encourage safe habits and evaluate learning through a quiz and feedback.</p></article>
+    <article class="card"><div class="icon">🧪</div><h3>Methodology</h3><p>Conduct an anonymous baseline survey, deliver a short awareness session, share safety resources and collect feedback.</p></article>
+    <article class="card"><div class="icon">📈</div><h3>Expected outcome</h3><p>Improved ability to recognise suspicious messages, protect accounts, use privacy controls and find trusted reporting channels.</p></article>
+  </div>
+  <div class="card" style="margin-top:17px"><h3>Project team</h3><p>Update this section with your group details before submitting the project.</p><div class="field"><label for="teamNames">Team member names (edit this text in the source code)</label><textarea id="teamNames" rows="3" readonly>Member 1
+Member 2
+Member 3
+Member 4</textarea></div><p class="small">Project title: Implementation of Cyber Security Awareness Among Students.</p></div>
+  <div class="callout">This website is an educational project. It does not provide cybersecurity incident investigation or collect sensitive account information.</div>
+</section>
+</main>
+<footer class="footer"><div class="container"><span>© <span id="year"></span> CyberSafe Student Awareness Project</span><span>Learn • Identify • Protect</span></div></footer>
+<script>
+const lessons=[
+ {title:"Cyber security basics",icon:"🛡️",tag:"FOUNDATION",body:"Cyber security means protecting devices, networks, accounts and information from unauthorised access, misuse or damage.",points:["Use a screen lock and keep your operating system updated.","Install apps only from trusted sources.","Back up important files regularly.","Pause before sharing personal information online."],note:"Remember: security is a habit, not a one-time action."},
+ {title:"Phishing and fake messages",icon:"🎣",tag:"ONLINE THREATS",body:"Phishing is a trick in which someone pretends to be a trusted person or organisation to make you reveal information or click a harmful link.",points:["Be careful with urgent messages about prizes, parcels or blocked accounts.","Check the sender and the exact website address independently.","Do not open unexpected attachments or enter passwords from a message link.","Visit the official website or app yourself to verify a claim."],note:"If a message pressures you to act immediately, stop and verify it."},
+ {title:"Passwords and 2FA",icon:"🔐",tag:"ACCOUNT SECURITY",body:"A strong password is long, difficult to guess and unique to each account. Two-factor authentication (2FA) adds another verification step.",points:["Use a long passphrase or a password manager.","Never reuse your important account password.","Enable 2FA or passkeys wherever available.","Never share passwords, PINs or OTPs with anyone."],note:"A genuine bank or service representative should never ask you to disclose your OTP or PIN."},
+ {title:"Social media privacy",icon:"👤",tag:"DIGITAL PRIVACY",body:"Privacy settings help control who can see your posts, profile details and activity.",points:["Review account visibility and tagging settings.","Avoid posting live location or sensitive personal details publicly.","Accept follow requests only from people you know.","Think carefully before sharing photos or forwarding content."],note:"Once something is shared online, controlling where it goes can be difficult."},
+ {title:"Online payments and scams",icon:"💳",tag:"PAYMENT SAFETY",body:"Scammers may use fake customer-care numbers, payment requests or impersonation to trick people into authorising transactions.",points:["Never share UPI PIN, card PIN, CVV or OTP.","You generally enter a UPI PIN to send money, not to receive it.","Verify a payment request and recipient before approving.","Use only official banking apps and verified support channels."],note:"If you suspect financial cyber fraud in India, contact your bank immediately and call 1930."},
+ {title:"Reporting and getting help",icon:"🆘",tag:"TAKE ACTION",body:"Reporting suspicious activity quickly can help the right organisation respond. Save relevant evidence safely and tell a trusted adult, teacher or institution where appropriate.",points:["Report account problems through the platform's official help centre.","For cybercrime in India, visit cybercrime.gov.in.","For immediate financial cyber-fraud assistance, call 1930.","Do not retaliate, threaten anyone or share private information publicly."],note:"Use official channels. Never pay someone who promises to recover money in exchange for an advance fee."}
+];
+const topics=document.getElementById('topicList'),lesson=document.getElementById('lesson');
+function showLesson(i){topics.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('active',n===i));const x=lessons[i];lesson.innerHTML=`<span class="tag">${x.tag}</span><h2>${x.icon} ${x.title}</h2><p>${x.body}</p><h3>What you should do</h3><ul>${x.points.map(p=>`<li>${p}</li>`).join('')}</ul><div class="callout">${x.note}</div>`}
+lessons.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.icon+'  '+x.title;b.addEventListener('click',()=>showLesson(i));topics.appendChild(b)});showLesson(0);
+const quiz=[
+ {q:"What should you do with an unexpected message asking for your OTP?",a:["Share it if the sender sounds official","Never share it; verify through an official channel","Post it in a group to ask"],c:1,e:"An OTP is private. Never disclose it to anyone."},
+ {q:"Which is a safer password practice?",a:["Use the same password everywhere","Use your name and birth year","Use long, unique passwords for each account"],c:2,e:"Unique, long passwords reduce the impact of one account being compromised."},
+ {q:"What is phishing?",a:["A trick to steal information by pretending to be trusted","A type of computer screen","A safe backup method"],c:0,e:"Phishing uses deceptive messages or websites to trick people."},
+ {q:"What should you do before opening an unexpected link?",a:["Click quickly","Check the sender and destination independently","Forward it to everyone"],c:1,e:"Verify unexpected links using a trusted route."},
+ {q:"What does two-factor authentication do?",a:["Removes the need for passwords everywhere","Adds another sign-in verification step","Shares your account with two people"],c:1,e:"2FA adds a second layer of account protection."},
+ {q:"Which detail should you keep private?",a:["Your OTP and PIN","A public safety announcement","A general cyber safety tip"],c:0,e:"Never share OTPs, PINs or passwords."},
+ {q:"Where can people in India report cybercrime online?",a:["An unknown social media account","cybercrime.gov.in","A random link in a message"],c:1,e:"Use the official National Cyber Crime Reporting Portal."}
+];
+const qbox=document.getElementById('quizQuestions');
+quiz.forEach((q,i)=>{qbox.insertAdjacentHTML('beforeend',`<div class="question"><h3>${i+1}. ${q.q}</h3><div class="options">${q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" required><span>${a}</span></label>`).join('')}</div></div>`)});
+document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();let score=0,review=[];quiz.forEach((q,i)=>{const v=Number(new FormData(e.target).get('q'+i));if(v===q.c)score++;review.push(`<li><strong>${i+1}. ${v===q.c?'Correct':'Review'}:</strong> ${q.e}</li>`)});document.getElementById('quizResult').innerHTML=`<div class="result"><h3>Your score: ${score} / ${quiz.length}</h3><p>${score>=6?'Excellent awareness! Keep practising safe habits.':score>=4?'Good start. Review the explanations below.':'Keep learning. Read the lessons and try again.'}</p><ul>${review.join('')}</ul></div>`;});
+const KEY='cybersafe_survey_v1';
+function getData(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+document.getElementById('surveyForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const row={date:new Date().toISOString(),level:document.getElementById('level').value,heard:f.get('heard'),phishing:f.get('phishing'),password:f.get('password'),twofa:f.get('twofa'),otp:f.get('otp'),privacy:f.get('privacy'),reporting:f.get('reporting'),feedback:document.getElementById('feedback').value.trim()};const data=getData();data.push(row);localStorage.setItem(KEY,JSON.stringify(data));e.target.reset();document.getElementById('surveyThanks').classList.remove('hidden');renderDashboard();});
+function pct(n,total){return total?Math.round(n/total*100):0}
+function renderDashboard(){const d=getData(),n=d.length;document.getElementById('totalResponses').textContent=n;document.getElementById('heardYes').textContent=pct(d.filter(x=>x.heard==='Yes').length,n)+'%';document.getElementById('otpYes').textContent=pct(d.filter(x=>x.otp==='Yes').length,n)+'%';document.getElementById('reportYes').textContent=pct(d.filter(x=>x.reporting==='Yes').length,n)+'%';document.getElementById('noResponses').classList.toggle('hidden',n>0);
+const metrics=[['Heard of cyber security',x=>x.heard==='Yes'],['Can identify phishing',x=>x.phishing==='Yes'],['Uses strong passwords always',x=>x.password==='Always'],['Knows never to share OTP',x=>x.otp==='Yes'],['Knows reporting portal',x=>x.reporting==='Yes']];
+document.getElementById('surveyBars').innerHTML=n?metrics.map(([label,fn])=>{const p=pct(d.filter(fn).length,n);return `<div class="barrow"><span>${label}</span><div class="bar"><i style="width:${p}%"></i></div><strong>${p}%</strong></div>`}).join(''):'';
+const recent=d.slice(-8).reverse();document.getElementById('responseTable').innerHTML=n?`<table><thead><tr><th>Date</th><th>Level</th><th>Heard?</th><th>Phishing?</th><th>Reporting?</th></tr></thead><tbody>${recent.map(x=>`<tr><td>${new Date(x.date).toLocaleDateString()}</td><td>${escapeHTML(x.level)}</td><td>${escapeHTML(x.heard)}</td><td>${escapeHTML(x.phishing)}</td><td>${escapeHTML(x.reporting)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No responses recorded.</div>';}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('exportBtn').addEventListener('click',()=>{const d=getData();if(!d.length){alert('No survey data to export yet.');return}const cols=['date','level','heard','phishing','password','twofa','otp','privacy','reporting','feedback'];const csv=[cols.join(','),...d.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cybersafe-survey-results.csv';a.click();URL.revokeObjectURL(a.href)});
+document.getElementById('clearBtn').addEventListener('click',()=>{if(confirm('Delete all survey responses saved in this browser? This cannot be undone.')){localStorage.removeItem(KEY);renderDashboard()}});
+function go(page){document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.navlinks button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('navlinks').classList.remove('open');if(page==='admin')renderDashboard();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.getElementById('year').textContent=new Date().getFullYear();renderDashboard();
+</script>
+</body>
+</html>
